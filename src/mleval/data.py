@@ -96,16 +96,16 @@ def make_credit_dataset(n_samples: int = 4000, seed: int = 42) -> Dataset:
         }
     ).to_numpy()
     log_odds = (
-        -0.4
-        - 0.011 * (credit_score - 685)
-        + 2.6 * debt_to_income
-        + 1.5 * utilization
-        + 0.28 * recent_inquiries
-        - 0.35 * np.log(annual_income / 60000)
+        -3.6
+        - 0.016 * (credit_score - 685)
+        + 3.2 * debt_to_income
+        + 1.8 * utilization
+        + 0.32 * recent_inquiries
+        - 0.4 * np.log(annual_income / 60000)
         + 0.9 * interest_rate * 4
         - 0.03 * employment_years
         + purpose_effect
-        + rng.normal(0, 0.55, n_samples)
+        + rng.normal(0, 0.45, n_samples)
     )
     probability = 1.0 / (1.0 + np.exp(-log_odds))
     default = (rng.random(n_samples) < probability).astype(int)

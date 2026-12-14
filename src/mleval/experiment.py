@@ -58,7 +58,7 @@ class ExperimentResult:
 def run_experiment(
     dataset: Dataset,
     seed: int = 42,
-    n_iter: int = 20,
+    n_iter: int = 12,
     n_bootstrap: int = 1000,
 ) -> ExperimentResult:
     """Execute the full protocol and return structured results."""

@@ -36,7 +36,7 @@ def build_model_zoo(
             ),
             (
                 "model",
-                RandomForestClassifier(n_estimators=300, random_state=seed),
+                RandomForestClassifier(n_estimators=250, random_state=seed),
             ),
         ]
     )
@@ -68,7 +68,7 @@ def build_model_zoo(
             gradient_boosting,
             {
                 "model__learning_rate": loguniform(0.01, 0.3),
-                "model__max_iter": randint(100, 600),
+                "model__max_iter": randint(100, 400),
                 "model__max_leaf_nodes": randint(7, 63),
                 "model__l2_regularization": loguniform(1e-4, 1.0),
             },

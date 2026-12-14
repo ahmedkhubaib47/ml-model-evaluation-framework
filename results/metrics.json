@@ -1,0 +1,212 @@
+{
+  "seed": 42,
+  "n_samples": 4000,
+  "positive_rate": 0.2865,
+  "n_train": 3000,
+  "n_holdout": 1000,
+  "best_model": "logistic_regression",
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-7.0.0-56-generic-x86_64-with-glibc2.39",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "scikit_learn": "1.10.0",
+    "matplotlib": "3.11.2"
+  },
+  "models": {
+    "logistic_regression": {
+      "best_params": {
+        "model__C": 0.014936568554617643
+      },
+      "cv_roc_auc": 0.7785,
+      "holdout_metrics": {
+        "roc_auc": 0.7845,
+        "pr_auc": 0.6363,
+        "accuracy": 0.767,
+        "balanced_accuracy": 0.6326,
+        "precision": 0.7109,
+        "recall": 0.3171,
+        "f1": 0.4386,
+        "brier": 0.1593,
+        "log_loss": 0.486
+      },
+      "confidence_intervals_95": {
+        "roc_auc": [
+          0.7531,
+          0.8154
+        ],
+        "f1": [
+          0.3769,
+          0.496
+        ],
+        "brier": [
+          0.1473,
+          0.1712
+        ]
+      },
+      "calibration": {
+        "brier": 0.1593,
+        "ece": 0.0381,
+        "mean_predicted": 0.2806,
+        "observed_rate": 0.287
+      }
+    },
+    "random_forest": {
+      "best_params": {
+        "model__max_depth": 8,
+        "model__max_features": 0.33948810531897017,
+        "model__min_samples_leaf": 24
+      },
+      "cv_roc_auc": 0.7626,
+      "holdout_metrics": {
+        "roc_auc": 0.7754,
+        "pr_auc": 0.6085,
+        "accuracy": 0.75,
+        "balanced_accuracy": 0.604,
+        "precision": 0.6637,
+        "recall": 0.2613,
+        "f1": 0.375,
+        "brier": 0.1645,
+        "log_loss": 0.501
+      },
+      "confidence_intervals_95": {
+        "roc_auc": [
+          0.7424,
+          0.8071
+        ],
+        "f1": [
+          0.3141,
+          0.4352
+        ],
+        "brier": [
+          0.1537,
+          0.1762
+        ]
+      },
+      "calibration": {
+        "brier": 0.1645,
+        "ece": 0.0565,
+        "mean_predicted": 0.2847,
+        "observed_rate": 0.287
+      }
+    },
+    "gradient_boosting": {
+      "best_params": {
+        "model__l2_regularization": 0.006870614282613298,
+        "model__learning_rate": 0.03111201090739482,
+        "model__max_iter": 251,
+        "model__max_leaf_nodes": 9
+      },
+      "cv_roc_auc": 0.7639,
+      "holdout_metrics": {
+        "roc_auc": 0.775,
+        "pr_auc": 0.6116,
+        "accuracy": 0.77,
+        "balanced_accuracy": 0.6493,
+        "precision": 0.6863,
+        "recall": 0.3659,
+        "f1": 0.4773,
+        "brier": 0.1612,
+        "log_loss": 0.4939
+      },
+      "confidence_intervals_95": {
+        "roc_auc": [
+          0.7416,
+          0.807
+        ],
+        "f1": [
+          0.42,
+          0.5339
+        ],
+        "brier": [
+          0.1487,
+          0.1735
+        ]
+      },
+      "calibration": {
+        "brier": 0.1612,
+        "ece": 0.0379,
+        "mean_predicted": 0.2774,
+        "observed_rate": 0.287
+      }
+    }
+  },
+  "permutation_importance_best_model": [
+    {
+      "feature": "credit_score",
+      "importance_mean": 0.163,
+      "importance_std": 0.0108
+    },
+    {
+      "feature": "debt_to_income",
+      "importance_mean": 0.0466,
+      "importance_std": 0.0063
+    },
+    {
+      "feature": "recent_inquiries",
+      "importance_mean": 0.038,
+      "importance_std": 0.0038
+    },
+    {
+      "feature": "utilization",
+      "importance_mean": 0.0204,
+      "importance_std": 0.0068
+    },
+    {
+      "feature": "annual_income",
+      "importance_mean": 0.0095,
+      "importance_std": 0.003
+    },
+    {
+      "feature": "interest_rate",
+      "importance_mean": 0.0059,
+      "importance_std": 0.0021
+    },
+    {
+      "feature": "employment_years",
+      "importance_mean": 0.004,
+      "importance_std": 0.0012
+    },
+    {
+      "feature": "loan_purpose",
+      "importance_mean": 0.0019,
+      "importance_std": 0.0039
+    },
+    {
+      "feature": "loan_term_months",
+      "importance_mean": 0.0012,
+      "importance_std": 0.001
+    },
+    {
+      "feature": "age",
+      "importance_mean": 0.001,
+      "importance_std": 0.0005
+    },
+    {
+      "feature": "home_ownership",
+      "importance_mean": 0.0003,
+      "importance_std": 0.0008
+    },
+    {
+      "feature": "open_accounts",
+      "importance_mean": 0.0001,
+      "importance_std": 0.0003
+    },
+    {
+      "feature": "months_since_delinquency",
+      "importance_mean": -0.0,
+      "importance_std": 0.0002
+    },
+    {
+      "feature": "loan_amount",
+      "importance_mean": -0.0001,
+      "importance_std": 0.0003
+    },
+    {
+      "feature": "employment_type",
+      "importance_mean": -0.0001,
+      "importance_std": 0.0006
+    }
+  ]
+}
