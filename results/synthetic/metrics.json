@@ -1,0 +1,421 @@
+{
+  "dataset": "synthetic_credit",
+  "dataset_title": "Synthetic consumer credit (simulated)",
+  "provenance": "Synthetic data generated in src/mleval/data.py from a documented logistic data-generating process; no real customer records.",
+  "source_url": null,
+  "positive_label": "default",
+  "seed": 42,
+  "threshold": 0.5,
+  "n_samples": 4000,
+  "positive_rate": 0.2865,
+  "n_train": 3000,
+  "n_holdout": 1000,
+  "holdout_positive_rate": 0.287,
+  "best_model": "logistic_regression",
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-7.0.0-57-generic-x86_64-with-glibc2.39",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "scikit_learn": "1.10.0",
+    "matplotlib": "3.11.2"
+  },
+  "models": {
+    "logistic_regression": {
+      "best_params": {
+        "model__alpha": 71.14476009343416
+      },
+      "search_budget": 12,
+      "cv_roc_auc": 0.7786,
+      "cv_roc_auc_std": 0.0294,
+      "holdout_metrics": {
+        "roc_auc": 0.7845,
+        "pr_auc": 0.636,
+        "accuracy": 0.767,
+        "balanced_accuracy": 0.6315,
+        "precision": 0.7143,
+        "recall": 0.3136,
+        "f1": 0.4358,
+        "brier": 0.1594,
+        "log_loss": 0.4862
+      },
+      "confidence_intervals_95": {
+        "roc_auc": [
+          0.7531,
+          0.8154
+        ],
+        "f1": [
+          0.3747,
+          0.4945
+        ],
+        "brier": [
+          0.1475,
+          0.1712
+        ]
+      },
+      "calibration": {
+        "brier": 0.1594,
+        "ece": 0.0404,
+        "mean_predicted": 0.2806,
+        "observed_rate": 0.287
+      },
+      "calibration_table": [
+        {
+          "count": 100,
+          "mean_predicted": 0.0545,
+          "observed_rate": 0.02
+        },
+        {
+          "count": 100,
+          "mean_predicted": 0.1028,
+          "observed_rate": 0.11
+        },
+        {
+          "count": 100,
+          "mean_predicted": 0.1396,
+          "observed_rate": 0.16
+        },
+        {
+          "count": 100,
+          "mean_predicted": 0.178,
+          "observed_rate": 0.14
+        },
+        {
+          "count": 100,
+          "mean_predicted": 0.2191,
+          "observed_rate": 0.18
+        },
+        {
+          "count": 100,
+          "mean_predicted": 0.2723,
+          "observed_rate": 0.22
+        },
+        {
+          "count": 100,
+          "mean_predicted": 0.3231,
+          "observed_rate": 0.36
+        },
+        {
+          "count": 100,
+          "mean_predicted": 0.3862,
+          "observed_rate": 0.42
+        },
+        {
+          "count": 100,
+          "mean_predicted": 0.476,
+          "observed_rate": 0.47
+        },
+        {
+          "count": 100,
+          "mean_predicted": 0.6546,
+          "observed_rate": 0.79
+        }
+      ],
+      "cost_per_observation": null
+    },
+    "random_forest": {
+      "best_params": {
+        "model__max_depth": 8,
+        "model__max_features": 0.33948810531897017,
+        "model__min_samples_leaf": 24
+      },
+      "search_budget": 12,
+      "cv_roc_auc": 0.7626,
+      "cv_roc_auc_std": 0.0341,
+      "holdout_metrics": {
+        "roc_auc": 0.7754,
+        "pr_auc": 0.6085,
+        "accuracy": 0.75,
+        "balanced_accuracy": 0.604,
+        "precision": 0.6637,
+        "recall": 0.2613,
+        "f1": 0.375,
+        "brier": 0.1645,
+        "log_loss": 0.501
+      },
+      "confidence_intervals_95": {
+        "roc_auc": [
+          0.7424,
+          0.8071
+        ],
+        "f1": [
+          0.3141,
+          0.4352
+        ],
+        "brier": [
+          0.1537,
+          0.1762
+        ]
+      },
+      "calibration": {
+        "brier": 0.1645,
+        "ece": 0.0565,
+        "mean_predicted": 0.2847,
+        "observed_rate": 0.287
+      },
+      "calibration_table": [
+        {
+          "count": 100,
+          "mean_predicted": 0.0756,
+          "observed_rate": 0.03
+        },
+        {
+          "count": 100,
+          "mean_predicted": 0.1245,
+          "observed_rate": 0.15
+        },
+        {
+          "count": 100,
+          "mean_predicted": 0.1613,
+          "observed_rate": 0.13
+        },
+        {
+          "count": 100,
+          "mean_predicted": 0.1948,
+          "observed_rate": 0.15
+        },
+        {
+          "count": 100,
+          "mean_predicted": 0.2334,
+          "observed_rate": 0.13
+        },
+        {
+          "count": 100,
+          "mean_predicted": 0.2762,
+          "observed_rate": 0.23
+        },
+        {
+          "count": 100,
+          "mean_predicted": 0.3294,
+          "observed_rate": 0.34
+        },
+        {
+          "count": 100,
+          "mean_predicted": 0.3899,
+          "observed_rate": 0.47
+        },
+        {
+          "count": 100,
+          "mean_predicted": 0.4642,
+          "observed_rate": 0.57
+        },
+        {
+          "count": 100,
+          "mean_predicted": 0.5981,
+          "observed_rate": 0.67
+        }
+      ],
+      "cost_per_observation": null
+    },
+    "gradient_boosting": {
+      "best_params": {
+        "model__l2_regularization": 0.006870614282613298,
+        "model__learning_rate": 0.03111201090739482,
+        "model__max_iter": 251,
+        "model__max_leaf_nodes": 9
+      },
+      "search_budget": 12,
+      "cv_roc_auc": 0.7639,
+      "cv_roc_auc_std": 0.0309,
+      "holdout_metrics": {
+        "roc_auc": 0.775,
+        "pr_auc": 0.6116,
+        "accuracy": 0.77,
+        "balanced_accuracy": 0.6493,
+        "precision": 0.6863,
+        "recall": 0.3659,
+        "f1": 0.4773,
+        "brier": 0.1612,
+        "log_loss": 0.4939
+      },
+      "confidence_intervals_95": {
+        "roc_auc": [
+          0.7416,
+          0.807
+        ],
+        "f1": [
+          0.42,
+          0.5339
+        ],
+        "brier": [
+          0.1487,
+          0.1735
+        ]
+      },
+      "calibration": {
+        "brier": 0.1612,
+        "ece": 0.0379,
+        "mean_predicted": 0.2774,
+        "observed_rate": 0.287
+      },
+      "calibration_table": [
+        {
+          "count": 100,
+          "mean_predicted": 0.0461,
+          "observed_rate": 0.06
+        },
+        {
+          "count": 100,
+          "mean_predicted": 0.0855,
+          "observed_rate": 0.13
+        },
+        {
+          "count": 100,
+          "mean_predicted": 0.1196,
+          "observed_rate": 0.09
+        },
+        {
+          "count": 100,
+          "mean_predicted": 0.1587,
+          "observed_rate": 0.17
+        },
+        {
+          "count": 100,
+          "mean_predicted": 0.199,
+          "observed_rate": 0.16
+        },
+        {
+          "count": 100,
+          "mean_predicted": 0.2523,
+          "observed_rate": 0.22
+        },
+        {
+          "count": 100,
+          "mean_predicted": 0.3257,
+          "observed_rate": 0.38
+        },
+        {
+          "count": 100,
+          "mean_predicted": 0.4037,
+          "observed_rate": 0.44
+        },
+        {
+          "count": 100,
+          "mean_predicted": 0.5009,
+          "observed_rate": 0.46
+        },
+        {
+          "count": 100,
+          "mean_predicted": 0.6829,
+          "observed_rate": 0.76
+        }
+      ],
+      "cost_per_observation": null
+    }
+  },
+  "paired_bootstrap_auc_differences": [
+    {
+      "model_a": "logistic_regression",
+      "model_b": "random_forest",
+      "auc_a": 0.7845,
+      "auc_b": 0.7754,
+      "difference": 0.0091,
+      "ci_lower": -0.0044,
+      "ci_upper": 0.0219,
+      "share_diff_le_zero": 0.098,
+      "n_bootstrap": 1000
+    },
+    {
+      "model_a": "logistic_regression",
+      "model_b": "gradient_boosting",
+      "auc_a": 0.7845,
+      "auc_b": 0.775,
+      "difference": 0.0095,
+      "ci_lower": -0.0038,
+      "ci_upper": 0.0217,
+      "share_diff_le_zero": 0.079,
+      "n_bootstrap": 1000
+    },
+    {
+      "model_a": "random_forest",
+      "model_b": "gradient_boosting",
+      "auc_a": 0.7754,
+      "auc_b": 0.775,
+      "difference": 0.0004,
+      "ci_lower": -0.0136,
+      "ci_upper": 0.0133,
+      "share_diff_le_zero": 0.483,
+      "n_bootstrap": 1000
+    }
+  ],
+  "fairness_best_model": {},
+  "permutation_importance_best_model": [
+    {
+      "feature": "credit_score",
+      "importance_mean": 0.1624,
+      "importance_std": 0.0108
+    },
+    {
+      "feature": "debt_to_income",
+      "importance_mean": 0.0464,
+      "importance_std": 0.0064
+    },
+    {
+      "feature": "recent_inquiries",
+      "importance_mean": 0.038,
+      "importance_std": 0.0038
+    },
+    {
+      "feature": "utilization",
+      "importance_mean": 0.0203,
+      "importance_std": 0.0068
+    },
+    {
+      "feature": "annual_income",
+      "importance_mean": 0.0094,
+      "importance_std": 0.003
+    },
+    {
+      "feature": "interest_rate",
+      "importance_mean": 0.006,
+      "importance_std": 0.0021
+    },
+    {
+      "feature": "employment_years",
+      "importance_mean": 0.0039,
+      "importance_std": 0.0012
+    },
+    {
+      "feature": "loan_purpose",
+      "importance_mean": 0.0018,
+      "importance_std": 0.0039
+    },
+    {
+      "feature": "loan_term_months",
+      "importance_mean": 0.001,
+      "importance_std": 0.0011
+    },
+    {
+      "feature": "age",
+      "importance_mean": 0.0009,
+      "importance_std": 0.0005
+    },
+    {
+      "feature": "home_ownership",
+      "importance_mean": 0.0002,
+      "importance_std": 0.0008
+    },
+    {
+      "feature": "open_accounts",
+      "importance_mean": 0.0,
+      "importance_std": 0.0003
+    },
+    {
+      "feature": "months_since_delinquency",
+      "importance_mean": -0.0002,
+      "importance_std": 0.0002
+    },
+    {
+      "feature": "loan_amount",
+      "importance_mean": -0.0002,
+      "importance_std": 0.0003
+    },
+    {
+      "feature": "employment_type",
+      "importance_mean": -0.0003,
+      "importance_std": 0.0007
+    }
+  ],
+  "notes": []
+}

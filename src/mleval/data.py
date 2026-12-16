@@ -10,7 +10,7 @@ value handling — can be demonstrated and reproduced exactly from a seed.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import numpy as np
 import pandas as pd
@@ -35,10 +35,31 @@ TARGET = "default"
 
 @dataclass(frozen=True)
 class Dataset:
+    """A modelling dataset plus the metadata needed to report it honestly.
+
+    ``groups`` holds slice attributes (e.g. sex, education) aligned row-for-row
+    with ``features``; they are used for fairness analysis and are not
+    necessarily model inputs. ``provenance`` is a human-readable statement of
+    where the data came from and must be carried into every report.
+    """
+
     features: pd.DataFrame
     target: pd.Series
     numeric_features: list[str]
     categorical_features: list[str]
+    name: str = "synthetic_credit"
+    title: str = "Synthetic consumer credit (simulated)"
+    provenance: str = (
+        "Synthetic data generated in src/mleval/data.py from a documented "
+        "logistic data-generating process; no real customer records."
+    )
+    source_url: str | None = None
+    groups: pd.DataFrame | None = None
+    notes: list[str] = field(default_factory=list)
+    # Optional asymmetric misclassification costs (false negative, false
+    # positive) documented by the dataset provider, e.g. German Credit 5:1.
+    cost_matrix: tuple[float, float] | None = None
+    positive_label: str = "default"
 
 
 def make_credit_dataset(n_samples: int = 4000, seed: int = 42) -> Dataset:

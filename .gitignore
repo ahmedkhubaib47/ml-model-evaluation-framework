@@ -4,6 +4,7 @@ __pycache__/
 venv/
 .env
 .ipynb_checkpoints/
+# Raw downloaded benchmark data (re-fetch with scripts/download_data.py)
 data/raw/
 *.csv
 !data/sample/*.csv

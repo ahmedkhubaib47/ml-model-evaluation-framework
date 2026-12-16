@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ml-model-evaluation-framework"
+version = "0.2.0"
+description = "Disciplined ML model evaluation: tuning, calibration, statistical comparison, and fairness slicing on public credit-risk benchmarks"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.0",
+    "scipy>=1.11",
+    "scikit-learn>=1.10",
+    "matplotlib>=3.8",
+    "xlrd>=2.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

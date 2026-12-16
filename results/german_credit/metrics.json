@@ -1,0 +1,826 @@
+{
+  "dataset": "german_credit",
+  "dataset_title": "UCI Statlog German Credit Data",
+  "provenance": "Public dataset: UCI Statlog German Credit Data (1,000 loan applicants classified as good/bad credit risks; positive class here = bad credit). Hofmann, H. (1994). Statlog German Credit Data. UCI Machine Learning Repository. https://doi.org/10.24432/C5NC77",
+  "source_url": "https://archive.ics.uci.edu/dataset/144/statlog+german+credit+data",
+  "positive_label": "bad credit",
+  "seed": 42,
+  "threshold": 0.5,
+  "n_samples": 1000,
+  "positive_rate": 0.3,
+  "n_train": 750,
+  "n_holdout": 250,
+  "holdout_positive_rate": 0.3,
+  "best_model": "logistic_regression",
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-7.0.0-57-generic-x86_64-with-glibc2.39",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "scikit_learn": "1.10.0",
+    "matplotlib": "3.11.2"
+  },
+  "models": {
+    "logistic_regression": {
+      "best_params": {
+        "model__alpha": 15.702970884055384
+      },
+      "search_budget": 12,
+      "cv_roc_auc": 0.7715,
+      "cv_roc_auc_std": 0.0205,
+      "holdout_metrics": {
+        "roc_auc": 0.8114,
+        "pr_auc": 0.6552,
+        "accuracy": 0.772,
+        "balanced_accuracy": 0.6695,
+        "precision": 0.7045,
+        "recall": 0.4133,
+        "f1": 0.521,
+        "brier": 0.1565,
+        "log_loss": 0.4805
+      },
+      "confidence_intervals_95": {
+        "roc_auc": [
+          0.7467,
+          0.8679
+        ],
+        "f1": [
+          0.4035,
+          0.624
+        ],
+        "brier": [
+          0.1349,
+          0.1815
+        ]
+      },
+      "calibration": {
+        "brier": 0.1565,
+        "ece": 0.0738,
+        "mean_predicted": 0.3066,
+        "observed_rate": 0.3
+      },
+      "calibration_table": [
+        {
+          "count": 25,
+          "mean_predicted": 0.0634,
+          "observed_rate": 0.0
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.1073,
+          "observed_rate": 0.12
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.1471,
+          "observed_rate": 0.16
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.1998,
+          "observed_rate": 0.12
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.244,
+          "observed_rate": 0.2
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.2949,
+          "observed_rate": 0.08
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.3622,
+          "observed_rate": 0.4
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.4413,
+          "observed_rate": 0.56
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.5321,
+          "observed_rate": 0.6
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.6745,
+          "observed_rate": 0.76
+        }
+      ],
+      "cost_per_observation": 0.932
+    },
+    "random_forest": {
+      "best_params": {
+        "model__max_depth": 11,
+        "model__max_features": 0.5038603981386294,
+        "model__min_samples_leaf": 10
+      },
+      "search_budget": 12,
+      "cv_roc_auc": 0.7826,
+      "cv_roc_auc_std": 0.0087,
+      "holdout_metrics": {
+        "roc_auc": 0.7725,
+        "pr_auc": 0.5741,
+        "accuracy": 0.744,
+        "balanced_accuracy": 0.6495,
+        "precision": 0.6078,
+        "recall": 0.4133,
+        "f1": 0.4921,
+        "brier": 0.1703,
+        "log_loss": 0.5095
+      },
+      "confidence_intervals_95": {
+        "roc_auc": [
+          0.7073,
+          0.8321
+        ],
+        "f1": [
+          0.3684,
+          0.5987
+        ],
+        "brier": [
+          0.1474,
+          0.194
+        ]
+      },
+      "calibration": {
+        "brier": 0.1703,
+        "ece": 0.061,
+        "mean_predicted": 0.3069,
+        "observed_rate": 0.3
+      },
+      "calibration_table": [
+        {
+          "count": 25,
+          "mean_predicted": 0.0314,
+          "observed_rate": 0.04
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.0701,
+          "observed_rate": 0.04
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.1205,
+          "observed_rate": 0.28
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.1827,
+          "observed_rate": 0.12
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.2605,
+          "observed_rate": 0.08
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.3185,
+          "observed_rate": 0.4
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.3896,
+          "observed_rate": 0.4
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.4571,
+          "observed_rate": 0.44
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.5691,
+          "observed_rate": 0.52
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.6697,
+          "observed_rate": 0.68
+        }
+      ],
+      "cost_per_observation": 0.96
+    },
+    "gradient_boosting": {
+      "best_params": {
+        "model__l2_regularization": 0.000533703276260396,
+        "model__learning_rate": 0.018659959624904916,
+        "model__max_iter": 121,
+        "model__max_leaf_nodes": 50
+      },
+      "search_budget": 12,
+      "cv_roc_auc": 0.7874,
+      "cv_roc_auc_std": 0.0128,
+      "holdout_metrics": {
+        "roc_auc": 0.7721,
+        "pr_auc": 0.6197,
+        "accuracy": 0.756,
+        "balanced_accuracy": 0.6657,
+        "precision": 0.6346,
+        "recall": 0.44,
+        "f1": 0.5197,
+        "brier": 0.1689,
+        "log_loss": 0.5079
+      },
+      "confidence_intervals_95": {
+        "roc_auc": [
+          0.705,
+          0.8282
+        ],
+        "f1": [
+          0.4098,
+          0.6232
+        ],
+        "brier": [
+          0.1442,
+          0.1962
+        ]
+      },
+      "calibration": {
+        "brier": 0.1689,
+        "ece": 0.0811,
+        "mean_predicted": 0.2958,
+        "observed_rate": 0.3
+      },
+      "calibration_table": [
+        {
+          "count": 25,
+          "mean_predicted": 0.0482,
+          "observed_rate": 0.08
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.0761,
+          "observed_rate": 0.0
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.1029,
+          "observed_rate": 0.12
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.1511,
+          "observed_rate": 0.16
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.2022,
+          "observed_rate": 0.32
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.2702,
+          "observed_rate": 0.32
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.3508,
+          "observed_rate": 0.44
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.4341,
+          "observed_rate": 0.32
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.5941,
+          "observed_rate": 0.4
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.7278,
+          "observed_rate": 0.84
+        }
+      ],
+      "cost_per_observation": 0.916
+    },
+    "svm": {
+      "best_params": {
+        "model__C": 1.5930522616241019,
+        "model__gamma": 0.05214049516741531
+      },
+      "search_budget": 12,
+      "cv_roc_auc": 0.7768,
+      "cv_roc_auc_std": 0.0366,
+      "holdout_metrics": {
+        "roc_auc": 0.8036,
+        "pr_auc": 0.6285,
+        "accuracy": 0.78,
+        "balanced_accuracy": 0.6905,
+        "precision": 0.7,
+        "recall": 0.4667,
+        "f1": 0.56,
+        "brier": 0.1586,
+        "log_loss": 0.4868
+      },
+      "confidence_intervals_95": {
+        "roc_auc": [
+          0.7399,
+          0.8624
+        ],
+        "f1": [
+          0.4407,
+          0.6565
+        ],
+        "brier": [
+          0.1365,
+          0.183
+        ]
+      },
+      "calibration": {
+        "brier": 0.1586,
+        "ece": 0.0549,
+        "mean_predicted": 0.3207,
+        "observed_rate": 0.3
+      },
+      "calibration_table": [
+        {
+          "count": 25,
+          "mean_predicted": 0.0806,
+          "observed_rate": 0.04
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.1186,
+          "observed_rate": 0.04
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.1493,
+          "observed_rate": 0.12
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.193,
+          "observed_rate": 0.28
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.24,
+          "observed_rate": 0.08
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.2971,
+          "observed_rate": 0.28
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.3622,
+          "observed_rate": 0.32
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.4506,
+          "observed_rate": 0.44
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.5815,
+          "observed_rate": 0.64
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.7344,
+          "observed_rate": 0.76
+        }
+      ],
+      "cost_per_observation": 0.86
+    },
+    "mlp": {
+      "best_params": {
+        "model__alpha": 0.00029375384576328325,
+        "model__hidden_layer_sizes": [
+          64,
+          32
+        ],
+        "model__learning_rate_init": 0.0008637143729379886
+      },
+      "search_budget": 10,
+      "cv_roc_auc": 0.6783,
+      "cv_roc_auc_std": 0.1206,
+      "holdout_metrics": {
+        "roc_auc": 0.7902,
+        "pr_auc": 0.6223,
+        "accuracy": 0.748,
+        "balanced_accuracy": 0.6562,
+        "precision": 0.6154,
+        "recall": 0.4267,
+        "f1": 0.5039,
+        "brier": 0.1638,
+        "log_loss": 0.4926
+      },
+      "confidence_intervals_95": {
+        "roc_auc": [
+          0.7277,
+          0.8433
+        ],
+        "f1": [
+          0.3902,
+          0.6081
+        ],
+        "brier": [
+          0.1397,
+          0.191
+        ]
+      },
+      "calibration": {
+        "brier": 0.1638,
+        "ece": 0.0364,
+        "mean_predicted": 0.2979,
+        "observed_rate": 0.3
+      },
+      "calibration_table": [
+        {
+          "count": 25,
+          "mean_predicted": 0.0445,
+          "observed_rate": 0.04
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.0882,
+          "observed_rate": 0.04
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.1199,
+          "observed_rate": 0.12
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.1579,
+          "observed_rate": 0.2
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.2011,
+          "observed_rate": 0.24
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.2646,
+          "observed_rate": 0.24
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.3653,
+          "observed_rate": 0.44
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.4513,
+          "observed_rate": 0.4
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.5631,
+          "observed_rate": 0.52
+        },
+        {
+          "count": 25,
+          "mean_predicted": 0.7234,
+          "observed_rate": 0.76
+        }
+      ],
+      "cost_per_observation": 0.94
+    }
+  },
+  "paired_bootstrap_auc_differences": [
+    {
+      "model_a": "logistic_regression",
+      "model_b": "random_forest",
+      "auc_a": 0.8114,
+      "auc_b": 0.7725,
+      "difference": 0.0389,
+      "ci_lower": 0.002,
+      "ci_upper": 0.0745,
+      "share_diff_le_zero": 0.021,
+      "n_bootstrap": 1000
+    },
+    {
+      "model_a": "logistic_regression",
+      "model_b": "gradient_boosting",
+      "auc_a": 0.8114,
+      "auc_b": 0.7721,
+      "difference": 0.0393,
+      "ci_lower": -0.0021,
+      "ci_upper": 0.0829,
+      "share_diff_le_zero": 0.039,
+      "n_bootstrap": 1000
+    },
+    {
+      "model_a": "logistic_regression",
+      "model_b": "svm",
+      "auc_a": 0.8114,
+      "auc_b": 0.8036,
+      "difference": 0.0078,
+      "ci_lower": -0.0248,
+      "ci_upper": 0.0392,
+      "share_diff_le_zero": 0.348,
+      "n_bootstrap": 1000
+    },
+    {
+      "model_a": "logistic_regression",
+      "model_b": "mlp",
+      "auc_a": 0.8114,
+      "auc_b": 0.7902,
+      "difference": 0.0213,
+      "ci_lower": -0.0049,
+      "ci_upper": 0.0499,
+      "share_diff_le_zero": 0.048,
+      "n_bootstrap": 1000
+    },
+    {
+      "model_a": "random_forest",
+      "model_b": "gradient_boosting",
+      "auc_a": 0.7725,
+      "auc_b": 0.7721,
+      "difference": 0.0004,
+      "ci_lower": -0.0271,
+      "ci_upper": 0.0285,
+      "share_diff_le_zero": 0.484,
+      "n_bootstrap": 1000
+    },
+    {
+      "model_a": "random_forest",
+      "model_b": "svm",
+      "auc_a": 0.7725,
+      "auc_b": 0.8036,
+      "difference": -0.0311,
+      "ci_lower": -0.0706,
+      "ci_upper": 0.0092,
+      "share_diff_le_zero": 0.938,
+      "n_bootstrap": 1000
+    },
+    {
+      "model_a": "random_forest",
+      "model_b": "mlp",
+      "auc_a": 0.7725,
+      "auc_b": 0.7902,
+      "difference": -0.0177,
+      "ci_lower": -0.0577,
+      "ci_upper": 0.0266,
+      "share_diff_le_zero": 0.785,
+      "n_bootstrap": 1000
+    },
+    {
+      "model_a": "gradient_boosting",
+      "model_b": "svm",
+      "auc_a": 0.7721,
+      "auc_b": 0.8036,
+      "difference": -0.0315,
+      "ci_lower": -0.0756,
+      "ci_upper": 0.0111,
+      "share_diff_le_zero": 0.932,
+      "n_bootstrap": 1000
+    },
+    {
+      "model_a": "gradient_boosting",
+      "model_b": "mlp",
+      "auc_a": 0.7721,
+      "auc_b": 0.7902,
+      "difference": -0.0181,
+      "ci_lower": -0.0636,
+      "ci_upper": 0.0301,
+      "share_diff_le_zero": 0.77,
+      "n_bootstrap": 1000
+    },
+    {
+      "model_a": "svm",
+      "model_b": "mlp",
+      "auc_a": 0.8036,
+      "auc_b": 0.7902,
+      "difference": 0.0134,
+      "ci_lower": -0.0196,
+      "ci_upper": 0.0502,
+      "share_diff_le_zero": 0.205,
+      "n_bootstrap": 1000
+    }
+  ],
+  "fairness_best_model": {
+    "personal_status_and_sex": {
+      "table": [
+        {
+          "group": "female, divorced/separated/married",
+          "n": 78,
+          "prevalence": 0.3462,
+          "roc_auc": 0.8337,
+          "selection_rate": 0.1795,
+          "tpr": 0.3333,
+          "fpr": 0.098,
+          "precision": 0.6429,
+          "mean_predicted": 0.3192
+        },
+        {
+          "group": "male, divorced/separated",
+          "n": 10,
+          "prevalence": 0.4,
+          "roc_auc": 0.8333,
+          "selection_rate": 0.4,
+          "tpr": 0.75,
+          "fpr": 0.1667,
+          "precision": 0.75,
+          "mean_predicted": 0.405
+        },
+        {
+          "group": "male, married/widowed",
+          "n": 23,
+          "prevalence": 0.2609,
+          "roc_auc": 0.7157,
+          "selection_rate": 0.1304,
+          "tpr": 0.5,
+          "fpr": 0.0,
+          "precision": 1.0,
+          "mean_predicted": 0.2806
+        },
+        {
+          "group": "male, single",
+          "n": 139,
+          "prevalence": 0.2734,
+          "roc_auc": 0.7986,
+          "selection_rate": 0.1655,
+          "tpr": 0.4211,
+          "fpr": 0.0693,
+          "precision": 0.6957,
+          "mean_predicted": 0.2968
+        }
+      ],
+      "disparities": {
+        "selection_rate_gap": 0.2696,
+        "selection_rate_ratio": 0.3261,
+        "tpr_gap": 0.4167,
+        "fpr_gap": 0.1667,
+        "roc_auc_gap": 0.118
+      }
+    },
+    "age_group": {
+      "table": [
+        {
+          "group": "25-34",
+          "n": 87,
+          "prevalence": 0.3103,
+          "roc_auc": 0.7852,
+          "selection_rate": 0.2414,
+          "tpr": 0.5185,
+          "fpr": 0.1167,
+          "precision": 0.6667,
+          "mean_predicted": 0.3446
+        },
+        {
+          "group": "35-49",
+          "n": 80,
+          "prevalence": 0.2,
+          "roc_auc": 0.876,
+          "selection_rate": 0.075,
+          "tpr": 0.25,
+          "fpr": 0.0312,
+          "precision": 0.6667,
+          "mean_predicted": 0.2441
+        },
+        {
+          "group": "50+",
+          "n": 35,
+          "prevalence": 0.2,
+          "roc_auc": 0.6939,
+          "selection_rate": 0.1143,
+          "tpr": 0.4286,
+          "fpr": 0.0357,
+          "precision": 0.75,
+          "mean_predicted": 0.2656
+        },
+        {
+          "group": "under 25",
+          "n": 48,
+          "prevalence": 0.5208,
+          "roc_auc": 0.7878,
+          "selection_rate": 0.2708,
+          "tpr": 0.4,
+          "fpr": 0.1304,
+          "precision": 0.7692,
+          "mean_predicted": 0.372
+        }
+      ],
+      "disparities": {
+        "selection_rate_gap": 0.1958,
+        "selection_rate_ratio": 0.2769,
+        "tpr_gap": 0.2685,
+        "fpr_gap": 0.0992,
+        "roc_auc_gap": 0.1821
+      }
+    }
+  },
+  "permutation_importance_best_model": [
+    {
+      "feature": "checking_status",
+      "importance_mean": 0.0909,
+      "importance_std": 0.0269
+    },
+    {
+      "feature": "duration_months",
+      "importance_mean": 0.0257,
+      "importance_std": 0.0082
+    },
+    {
+      "feature": "purpose",
+      "importance_mean": 0.0224,
+      "importance_std": 0.0061
+    },
+    {
+      "feature": "credit_amount",
+      "importance_mean": 0.0156,
+      "importance_std": 0.0078
+    },
+    {
+      "feature": "credit_history",
+      "importance_mean": 0.0148,
+      "importance_std": 0.0082
+    },
+    {
+      "feature": "savings_status",
+      "importance_mean": 0.0127,
+      "importance_std": 0.0115
+    },
+    {
+      "feature": "installment_rate_pct",
+      "importance_mean": 0.0114,
+      "importance_std": 0.0089
+    },
+    {
+      "feature": "age_years",
+      "importance_mean": 0.0084,
+      "importance_std": 0.0033
+    },
+    {
+      "feature": "housing",
+      "importance_mean": 0.0061,
+      "importance_std": 0.0055
+    },
+    {
+      "feature": "employment_since",
+      "importance_mean": 0.0056,
+      "importance_std": 0.0048
+    },
+    {
+      "feature": "telephone",
+      "importance_mean": 0.0048,
+      "importance_std": 0.0039
+    },
+    {
+      "feature": "other_debtors",
+      "importance_mean": 0.0043,
+      "importance_std": 0.0012
+    },
+    {
+      "feature": "foreign_worker",
+      "importance_mean": 0.0031,
+      "importance_std": 0.0024
+    },
+    {
+      "feature": "existing_credits",
+      "importance_mean": 0.0014,
+      "importance_std": 0.0013
+    },
+    {
+      "feature": "num_dependents",
+      "importance_mean": 0.0002,
+      "importance_std": 0.0008
+    },
+    {
+      "feature": "residence_since_years",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "job",
+      "importance_mean": -0.0001,
+      "importance_std": 0.0006
+    },
+    {
+      "feature": "other_installment_plans",
+      "importance_mean": -0.0002,
+      "importance_std": 0.0033
+    },
+    {
+      "feature": "property",
+      "importance_mean": -0.0011,
+      "importance_std": 0.0039
+    }
+  ],
+  "notes": [
+    "Personal status/sex is excluded from model features and used only for fairness slicing; it conflates sex with marital status, and code A95 (female, single) never occurs in the data. Age is both a feature and a fairness slice.",
+    "The provider documents a 5:1 cost matrix: classifying a bad applicant as good costs five times the reverse error. The 0.5 reporting threshold is not cost-optimal under that matrix; cost per applicant at 0.5 is reported alongside.",
+    "Only 1,000 records, so holdout slices are small and per-group estimates are noisy; treat them as diagnostic, not conclusive.",
+    "Historical German lending data (Deutschmark era); categories and base rates do not describe a current portfolio.",
+    "SVM kernel used: rbf (training rows = 750; RBF search is used up to 5,000 training rows, linear above that for computational feasibility). SVM probabilities come from 5-fold cross-validated Platt scaling fitted on the training split.",
+    "Standardized numeric features are winsorized at +/-5 standard deviations for scaled models (logistic regression, SVM, MLP); tree models receive unscaled features."
+  ]
+}
