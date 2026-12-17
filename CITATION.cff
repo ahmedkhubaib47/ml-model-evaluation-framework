@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Machine Learning Model Evaluation Framework"
+abstract: "One leakage-controlled evaluation protocol applied to five model classes on two public UCI credit-risk benchmarks and a labeled synthetic example: training-split-only tuning, bootstrap confidence intervals, paired-bootstrap model comparison, calibration, cost reporting, and fairness slice analysis with automated reproducible reports."
+type: software
+version: 0.2.0
+date-released: 2026-12-17
+repository-code: "https://github.com/ahmedkhubaib47/ml-model-evaluation-framework"
+url: "https://github.com/ahmedkhubaib47/ml-model-evaluation-framework"
+authors:
+  - family-names: "Khubaib"
+    given-names: "Ahmed"
+    affiliation: "Georgia State University"
+keywords:
+  - model evaluation
+  - calibration
+  - bootstrap
+  - fairness
+  - credit risk
+  - UCI Machine Learning Repository
+  - reproducibility

@@ -1,10 +1,26 @@
 # Machine Learning Model Evaluation Framework
 
-**Ahmed Khubaib** — MS in Quantitative Risk Analysis and Management, Georgia State University (expected May 2027); BSc (Hons) Management Science, LUMS.
+Ahmed Khubaib — MS in Quantitative Risk Analysis and Management, Georgia State University (expected May 2027); BSc (Hons) Management Science, LUMS
+
+## Abstract
 
 An independent public demonstration of disciplined machine learning model development and evaluation: the full path from preprocessing to tuned, calibrated, statistically compared, fairness-sliced and reproducibly reported models. The primary benchmarks run on two real public credit-risk datasets from the UCI Machine Learning Repository; a clearly labeled synthetic dataset is kept as a secondary example.
 
 > **Note:** This is my own work, developed independently. All results below are on public or synthetic data, as labeled per dataset. No proprietary models or data are included.
+
+## Research question and contribution
+
+When several model classes are compared on credit-risk data under one
+leakage-controlled protocol, which differences survive uncertainty
+quantification — and do discrimination, calibration, cost, and
+fairness slices rank the same model first? The contribution is the
+protocol itself, applied identically to five model classes on two
+public UCI benchmarks of very different sizes (30,000 and 1,000 rows)
+plus a labeled synthetic example: tuning confined to the training
+split, bootstrap confidence intervals, paired-bootstrap model
+comparisons on identical resamples, calibration for every model, and
+per-group fairness slices with sample sizes, all reported from run
+outputs so no number is transcribed by hand.
 
 ## Problem
 
@@ -34,6 +50,14 @@ credit-risk benchmarks.
 | UCI Statlog German Credit Data | 1,000 | 30.0% bad credit | [archive.ics.uci.edu/dataset/144](https://archive.ics.uci.edu/dataset/144/statlog+german+credit+data) |
 | Synthetic consumer credit (secondary) | 4,000 | 28.6% simulated default | generated in `src/mleval/data.py` from a documented logistic process |
 
+**Access and license.** Both UCI datasets are publicly downloadable
+from the UCI Machine Learning Repository without an account and are
+distributed under a Creative Commons Attribution 4.0 International
+(CC BY 4.0) license; cite the dataset creators and the repository
+(see References). The synthetic dataset is generated in code from a
+documented logistic process and is labeled synthetic wherever it
+appears.
+
 Raw archives are downloaded into the gitignored `data/raw/` by `scripts/download_data.py` and verified against pinned SHA-256 checksums, so a changed upstream file fails loudly instead of silently changing results.
 
 Design choices that affect interpretation:
@@ -43,7 +67,9 @@ Design choices that affect interpretation:
 - German Credit's documented 5:1 cost matrix (a bad applicant classified as good costs five times the reverse) is reported as cost per applicant at the 0.5 threshold, which is not cost-optimal under that matrix.
 - **SVM kernel adapts to scale**: RBF for training sets up to 5,000 rows (German Credit), linear above that (credit-card, 22,500 training rows), because RBF SVM training scales roughly quadratically-to-cubically and cross-validated RBF search at that size was measured infeasible in this environment. The kernel used is recorded in each report. Random forest likewise uses 150 trees instead of 250 on the large dataset, where search refits the forest dozens of times.
 
-## Evaluation protocol
+## Methods
+
+### Evaluation protocol
 
 1. Stratified 75/25 train/holdout split, seed 42.
 2. Each model tuned by randomized search (per-model budgets recorded in the reports; smaller where an estimator is expensive at the dataset's scale) under 5-fold stratified CV on the training split, optimizing ROC-AUC.
@@ -133,7 +159,7 @@ tests/              parsing, metrics, fairness, comparison, zoo, report, smoke r
 results/            generated reports per dataset (public and synthetic separated)
 ```
 
-## Running locally
+## Reproducibility
 
 ```bash
 pip install -r requirements.txt
@@ -143,6 +169,19 @@ python scripts/run_evaluation.py           # all three datasets
 python scripts/run_evaluation.py --dataset german_credit
 python -m pytest tests -q   # 21 tests
 ```
+
+Environment: Python 3.10 or later (`pyproject.toml`); dependencies in
+`requirements.txt`, tests in `requirements-dev.txt`. Seed 42 is the
+default everywhere — the stratified split, cross-validation folds,
+randomized search, bootstrap resamples, permutation importance, and
+the synthetic data-generating process all derive from it
+(`--seed` overrides it end to end) — and each run records its seed and
+environment in `results/<dataset>/metrics.json`. Dataset downloads
+are verified against pinned SHA-256 checksums, so a changed upstream
+archive fails loudly instead of silently changing results. Exact
+reproduction of the committed reports assumes the same seed and
+checksum-verified data; library version differences can move
+tie-breaking and search draws slightly.
 
 The credit-card benchmark is the slow one (five models tuned by 5-fold CV on 22,500 training rows); German Credit and the synthetic example each take a few minutes on a modest CPU.
 
@@ -160,3 +199,27 @@ The credit-card benchmark is the slow one (five models tuned by 5-fold CV on 22,
 
 - Yeh, I.-C. & Lien, C.-H. (2009). The comparisons of data mining techniques for the predictive accuracy of probability of default of credit card clients. *Expert Systems with Applications*, 36(2), 2473–2480. Dataset: https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients
 - Hofmann, H. (1994). Statlog German Credit Data. UCI Machine Learning Repository. https://doi.org/10.24432/C5NC77 — https://archive.ics.uci.edu/dataset/144/statlog+german+credit+data
+- Platt, J. C. (1999). Probabilistic outputs for support vector
+  machines and comparisons to regularized likelihood methods.
+  *Advances in Large Margin Classifiers*, MIT Press.
+- Breiman, L. (2001). Random forests. *Machine Learning* 45, 5–32.
+- Friedman, J. H. (2001). Greedy function approximation: a gradient
+  boosting machine. *Annals of Statistics* 29(5), 1189–1232.
+- Pedregosa, F. et al. (2011). Scikit-learn: machine learning in
+  Python. *Journal of Machine Learning Research* 12, 2825–2830.
+
+## Citation
+
+If you use this work, please cite it as below (see also
+[`CITATION.cff`](CITATION.cff)), and cite the UCI dataset creators
+above for the benchmark data:
+
+```bibtex
+@software{khubaib_ml_model_evaluation_framework_2026,
+  author  = {Khubaib, Ahmed},
+  title   = {Machine Learning Model Evaluation Framework},
+  year    = {2026},
+  version = {0.2.0},
+  url     = {https://github.com/ahmedkhubaib47/ml-model-evaluation-framework}
+}
+```
