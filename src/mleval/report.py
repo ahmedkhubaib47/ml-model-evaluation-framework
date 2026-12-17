@@ -418,7 +418,7 @@ def _sections(result: ExperimentResult) -> list[tuple[str, list[str]]]:
             f"{result.threshold:g}. Selection rate is the share flagged as "
             f"{result.positive_label} (the adverse action). These are "
             "diagnostics on one holdout, not a fairness certification: small "
-            "groups are noisy, grouping attributes may be coarse, and "
+            "groups are imprecise, grouping attributes may be coarse, and "
             "excluding a sensitive attribute from the features does not "
             "remove correlated proxies.",
             "",
@@ -459,7 +459,15 @@ def _sections(result: ExperimentResult) -> list[tuple[str, list[str]]]:
              [f"- {note}" for note in result.notes])
         )
     sections.append(
-        ("Environment", [f"- {k}: {v}" for k, v in result.environment.items()])
+        ("Environment", [
+            f"- {label}: {result.environment[key]}"
+            for key, label in [
+                ("python", "Python"), ("platform", "Platform"),
+                ("numpy", "NumPy"), ("pandas", "pandas"), ("scipy", "SciPy"),
+                ("scikit_learn", "scikit-learn"), ("matplotlib", "Matplotlib"),
+            ]
+            if key in result.environment
+        ])
     )
     return sections
 

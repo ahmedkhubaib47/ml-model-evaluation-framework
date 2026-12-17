@@ -7,7 +7,7 @@ action, since the positive class is default / bad credit), true/false
 positive rates, and precision.
 
 These are *diagnostics*, not a fairness certification. Slices are computed
-on a single holdout, small groups give noisy estimates, the grouping
+on a single holdout, small groups give imprecise estimates, the grouping
 attributes themselves may be recorded coarsely (German Credit personal status
 conflates sex and marital status), and excluding a sensitive attribute from
 the features does not remove correlated proxies. Which criterion matters

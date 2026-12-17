@@ -64,10 +64,10 @@ Paired bootstrap (identical resamples scored by both models); an interval exclud
 
 ## Environment
 
-- python: 3.12.3
-- platform: Linux-7.0.0-57-generic-x86_64-with-glibc2.39
-- numpy: 2.5.5
+- Python: 3.12.3
+- Platform: Linux-7.0.0-57-generic-x86_64-with-glibc2.39
+- NumPy: 2.5.5
 - pandas: 3.1.2
-- scipy: 1.18.1
-- scikit_learn: 1.10.0
-- matplotlib: 3.11.2
+- SciPy: 1.18.1
+- scikit-learn: 1.10.0
+- Matplotlib: 3.11.2

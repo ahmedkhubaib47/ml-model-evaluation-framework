@@ -229,14 +229,15 @@ def run_experiment(
     if "svm" in zoo:
         kernel = svm_kernel_for(len(y_train))
         notes.append(
-            f"SVM kernel used: {kernel} (training rows = {len(y_train)}; RBF "
+            f"SVM kernel used: {kernel.upper() if kernel == 'rbf' else kernel} "
+            f"(training rows = {len(y_train):,}; RBF "
             "search is used up to 5,000 training rows, linear above that for "
             "computational feasibility). SVM probabilities come from 5-fold "
             "cross-validated Platt scaling fitted on the training split."
         )
     if clip_scaled is not None:
         notes.append(
-            f"Standardized numeric features are winsorized at +/-{clip_scaled:g} "
+            f"Standardized numeric features are winsorized at ±{clip_scaled:g} "
             "standard deviations for scaled models (logistic regression, SVM, "
             "MLP); tree models receive unscaled features."
         )

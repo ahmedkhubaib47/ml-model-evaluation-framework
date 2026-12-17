@@ -35,7 +35,7 @@ TARGET = "default"
 
 @dataclass(frozen=True)
 class Dataset:
-    """A modelling dataset plus the metadata needed to report it honestly.
+    """A modeling dataset plus the metadata needed to report it with provenance.
 
     ``groups`` holds slice attributes (e.g. sex, education) aligned row-for-row
     with ``features``; they are used for fairness analysis and are not

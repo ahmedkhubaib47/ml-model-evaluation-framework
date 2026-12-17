@@ -370,7 +370,7 @@ def parse_german_credit_frame(frame: pd.DataFrame) -> Dataset:
             "reporting threshold is not cost-optimal under that matrix; "
             "cost per applicant at 0.5 is reported alongside.",
             "Only 1,000 records, so holdout slices are small and per-group "
-            "estimates are noisy; treat them as diagnostic, not conclusive.",
+            "estimates are imprecise; treat them as diagnostic, not conclusive.",
             "Historical German lending data (Deutschmark era); categories "
             "and base rates do not describe a current portfolio.",
         ],

@@ -37,4 +37,4 @@ def test_svm_and_mlp_run_with_calibrated_probabilities():
         assert probabilities.max() <= 1.0
         assert model.holdout_metrics["roc_auc"] > 0.5
     # RBF kernel at this training size, recorded in the notes.
-    assert any("SVM kernel used: rbf" in note for note in result.notes)
+    assert any("SVM kernel used: RBF" in note for note in result.notes)

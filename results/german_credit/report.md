@@ -61,7 +61,7 @@ Paired bootstrap (identical resamples scored by both models); an interval exclud
 
 ## Fairness slices (best model)
 
-Slices for **Logistic regression** at threshold 0.5. Selection rate is the share flagged as bad credit (the adverse action). These are diagnostics on one holdout, not a fairness certification: small groups are noisy, grouping attributes may be coarse, and excluding a sensitive attribute from the features does not remove correlated proxies.
+Slices for **Logistic regression** at threshold 0.5. Selection rate is the share flagged as bad credit (the adverse action). These are diagnostics on one holdout, not a fairness certification: small groups are imprecise, grouping attributes may be coarse, and excluding a sensitive attribute from the features does not remove correlated proxies.
 
 ### By personal status and sex
 
@@ -107,17 +107,17 @@ Selection-rate gap 0.196 (min/max ratio 0.277); TPR gap 0.269; FPR gap 0.099; AU
 
 - Personal status/sex is excluded from model features and used only for fairness slicing; it conflates sex with marital status, and code A95 (female, single) never occurs in the data. Age is both a feature and a fairness slice.
 - The provider documents a 5:1 cost matrix: classifying a bad applicant as good costs five times the reverse error. The 0.5 reporting threshold is not cost-optimal under that matrix; cost per applicant at 0.5 is reported alongside.
-- Only 1,000 records, so holdout slices are small and per-group estimates are noisy; treat them as diagnostic, not conclusive.
+- Only 1,000 records, so holdout slices are small and per-group estimates are imprecise; treat them as diagnostic, not conclusive.
 - Historical German lending data (Deutschmark era); categories and base rates do not describe a current portfolio.
-- SVM kernel used: rbf (training rows = 750; RBF search is used up to 5,000 training rows, linear above that for computational feasibility). SVM probabilities come from 5-fold cross-validated Platt scaling fitted on the training split.
-- Standardized numeric features are winsorized at +/-5 standard deviations for scaled models (logistic regression, SVM, MLP); tree models receive unscaled features.
+- SVM kernel used: RBF (training rows = 750; RBF search is used up to 5,000 training rows, linear above that for computational feasibility). SVM probabilities come from 5-fold cross-validated Platt scaling fitted on the training split.
+- Standardized numeric features are winsorized at ±5 standard deviations for scaled models (logistic regression, SVM, MLP); tree models receive unscaled features.
 
 ## Environment
 
-- python: 3.12.3
-- platform: Linux-7.0.0-57-generic-x86_64-with-glibc2.39
-- numpy: 2.5.5
+- Python: 3.12.3
+- Platform: Linux-7.0.0-57-generic-x86_64-with-glibc2.39
+- NumPy: 2.5.5
 - pandas: 3.1.2
-- scipy: 1.18.1
-- scikit_learn: 1.10.0
-- matplotlib: 3.11.2
+- SciPy: 1.18.1
+- scikit-learn: 1.10.0
+- Matplotlib: 3.11.2

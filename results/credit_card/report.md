@@ -61,7 +61,7 @@ Paired bootstrap (identical resamples scored by both models); an interval exclud
 
 ## Fairness slices (best model)
 
-Slices for **Gradient boosting** at threshold 0.5. Selection rate is the share flagged as default next month (the adverse action). These are diagnostics on one holdout, not a fairness certification: small groups are noisy, grouping attributes may be coarse, and excluding a sensitive attribute from the features does not remove correlated proxies.
+Slices for **Gradient boosting** at threshold 0.5. Selection rate is the share flagged as default next month (the adverse action). These are diagnostics on one holdout, not a fairness certification: small groups are imprecise, grouping attributes may be coarse, and excluding a sensitive attribute from the features does not remove correlated proxies.
 
 ### By sex
 
@@ -107,15 +107,15 @@ Selection-rate gap 0.118 (min/max ratio 0.210); TPR gap 0.242; FPR gap 0.056; AU
 - PAY_* repayment-status codes are treated as ordinal numeric severity scores (-2 no consumption, -1 paid in full, 0 revolving, 1-9 months delayed).
 - Undocumented education codes (0, 4, 5, 6) are collapsed to 'other/unknown' rather than dropped.
 - Historical 2005 data from one market; performance does not transfer automatically to current portfolios.
-- SVM kernel used: linear (training rows = 22500; RBF search is used up to 5,000 training rows, linear above that for computational feasibility). SVM probabilities come from 5-fold cross-validated Platt scaling fitted on the training split.
-- Standardized numeric features are winsorized at +/-5 standard deviations for scaled models (logistic regression, SVM, MLP); tree models receive unscaled features.
+- SVM kernel used: linear (training rows = 22,500; RBF search is used up to 5,000 training rows, linear above that for computational feasibility). SVM probabilities come from 5-fold cross-validated Platt scaling fitted on the training split.
+- Standardized numeric features are winsorized at ±5 standard deviations for scaled models (logistic regression, SVM, MLP); tree models receive unscaled features.
 
 ## Environment
 
-- python: 3.12.3
-- platform: Linux-7.0.0-57-generic-x86_64-with-glibc2.39
-- numpy: 2.5.5
+- Python: 3.12.3
+- Platform: Linux-7.0.0-57-generic-x86_64-with-glibc2.39
+- NumPy: 2.5.5
 - pandas: 3.1.2
-- scipy: 1.18.1
-- scikit_learn: 1.10.0
-- matplotlib: 3.11.2
+- SciPy: 1.18.1
+- scikit-learn: 1.10.0
+- Matplotlib: 3.11.2

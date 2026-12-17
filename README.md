@@ -1,13 +1,24 @@
 # Machine Learning Model Evaluation Framework
 
+**Ahmed Khubaib** — MS in Quantitative Risk Analysis and Management, Georgia State University (expected May 2027); BSc (Hons) Management Science, LUMS.
+
 An independent public demonstration of disciplined machine learning model development and evaluation: the full path from preprocessing to tuned, calibrated, statistically compared, fairness-sliced and reproducibly reported models. The primary benchmarks run on two real public credit-risk datasets from the UCI Machine Learning Repository; a clearly labeled synthetic dataset is kept as a secondary example.
 
-> **Disclosure:** This is an independent demonstration of relevant technical skills, developed for portfolio purposes. It contains no FanDuel proprietary models, internal datasets, research findings or source code. It reflects skills from graduate research experience involving machine learning and predictive modeling. All results below are on public or synthetic data, as labeled per dataset.
+> **Note:** This is my own work, developed independently. All results below are on public or synthetic data, as labeled per dataset. No proprietary models or data are included.
+
+## Problem
+
+Model comparisons are often reported as a single accuracy or AUC
+figure, without calibration, uncertainty, or subgroup analysis.
+This framework applies one evaluation protocol to several model
+classes so that discrimination, calibration, statistical
+differences, and fairness slices are reported together on public
+credit-risk benchmarks.
 
 ## What the framework does
 
 - **Model zoo under one protocol** — logistic regression, random forest, gradient boosting, SVM, and MLP share identical preprocessing, so differences reflect the estimator rather than the feature pipeline.
-- **Honest tuning** — randomized hyperparameter search under 5-fold stratified cross-validation on the training split only; the holdout is touched once, for reporting.
+- **Leakage-controlled tuning** — randomized hyperparameter search under 5-fold stratified cross-validation on the training split only; the holdout is touched once, for reporting.
 - **Discrimination and scoring metrics** — ROC-AUC with bootstrap 95% CIs, PR-AUC, accuracy/F1 at a stated 0.5 threshold, Brier score, and log loss.
 - **Calibration for every model** — decile calibration curves, Brier score, and expected calibration error (ECE). SVM probabilities come from 5-fold cross-validated Platt scaling fitted on the training split only.
 - **Statistical model comparison** — paired bootstrap of holdout AUC differences (identical resamples scored by both models), not just point-estimate rankings.
@@ -55,9 +66,9 @@ Preprocessing: median/mode imputation with missingness indicators, one-hot encod
 
 Findings:
 
-- **Non-linear models clearly beat linear ones here.** Gradient boosting, random forest, and MLP cluster at AUC 0.77–0.78; logistic regression and the linear SVM sit at 0.71–0.72. Paired bootstrap: gradient boosting − logistic regression = +0.060 AUC (95% CI [+0.049, +0.072]); gradient boosting − random forest = +0.003 ([0.000, +0.007] in gradient boosting's favour, share of resamples ≤ 0 is 0.035) — the top two are effectively tied, and gradient boosting's edge over the MLP (+0.007, [+0.001, +0.012]) is small.
+- **Non-linear models outperform linear ones here.** Gradient boosting, random forest, and MLP cluster at AUC 0.77–0.78; logistic regression and the linear SVM are at 0.71–0.72. Paired bootstrap: gradient boosting − logistic regression = +0.060 AUC (95% CI [+0.049, +0.072]); gradient boosting − random forest = +0.003 ([0.000, +0.007] in gradient boosting's favor, share of resamples ≤ 0 is 0.035) — the top two are effectively tied, and gradient boosting's edge over the MLP (+0.007, [+0.001, +0.012]) is small.
 - **Calibration tracks discrimination**: gradient boosting and random forest have the lowest Brier (0.135) and ECE (0.012–0.014); the linear models are both weaker and worse calibrated (ECE ≈ 0.05), consistent with a mis-specified linear form rather than a pure ranking problem.
-- **Permutation importance** (gradient boosting) is dominated by the most recent repayment status `pay_0` (AUC decrease 0.081), then credit limit (0.020) and most recent bill amount (0.014) — recent repayment behaviour carries most of the signal, as the dataset's literature reports.
+- **Permutation importance** (gradient boosting) is dominated by the most recent repayment status `pay_0` (AUC decrease 0.081), then credit limit (0.020) and most recent bill amount (0.014) — recent repayment behavior carries most of the signal, as the dataset's literature reports.
 - **Fairness slices (gradient boosting, threshold 0.5).** By sex the model is close: selection rate 0.120 (female, n = 4,517) vs 0.126 (male, n = 2,983), AUC 0.780 vs 0.774, TPR 0.379 vs 0.353 — small gaps, though prevalence also differs (0.212 vs 0.235). By education the gaps are larger and track prevalence: selection rate 0.089 (graduate school) vs 0.149 (high school) vs 0.141 (university), AUC 0.788 / 0.734 / 0.779. The `other/unknown` education group (n = 96, prevalence 0.062, AUC 0.669) is too small and too heterogeneous (collapsed undocumented codes) to interpret beyond flagging it. Education is a model feature here, so these slices partly reflect the model using education and its correlates, not only outcome differences.
 
 ![Holdout ROC curves — credit card](results/credit_card/roc_curves.svg)
@@ -78,8 +89,8 @@ Findings:
 
 Findings:
 
-- **No model is clearly best.** Logistic regression has the highest holdout AUC (0.811) but the paired-bootstrap interval against the SVM is [−0.025, +0.039] and against gradient boosting [−0.002, +0.083]; only the gap over random forest (+0.039, [+0.002, +0.075]) excludes zero, and with ten comparisons even that should be read cautiously. CV rankings (gradient boosting and random forest on top) disagree with holdout rankings — at n = 1,000, that disagreement is the honest headline.
-- **The MLP is unstable at this sample size**: CV AUC 0.678 ± 0.121 across folds, yet 0.790 on the holdout. Small-data neural nets with early stopping are high-variance; the framework surfaces this rather than hiding it behind the holdout number.
+- **No model is clearly best.** Logistic regression has the highest holdout AUC (0.811) but the paired-bootstrap interval against the SVM is [−0.025, +0.039] and against gradient boosting [−0.002, +0.083]; only the gap over random forest (+0.039, [+0.002, +0.075]) excludes zero, and with ten comparisons even that should be read cautiously. CV rankings (gradient boosting and random forest on top) disagree with holdout rankings — at n = 1,000, that disagreement is the central finding.
+- **The MLP is unstable at this sample size**: CV AUC 0.678 ± 0.121 across folds, yet 0.790 on the holdout. Small-data neural networks with early stopping are high-variance; the framework surfaces this rather than hiding it behind the holdout number.
 - **Cost tells a different story from AUC**: under the provider's 5:1 cost matrix at threshold 0.5, the SVM has the lowest cost per applicant (0.860) despite ranking second by AUC, because it flags more bad applicants (F1 0.560, the highest). A cost-sensitive threshold below 0.5 would likely beat all of these; the framework reports the 0.5 convention and flags it as not cost-optimal.
 - **Fairness slices (logistic regression, threshold 0.5)** are diagnostic only at these sizes: personal-status groups in the holdout range from n = 10 (male, divorced/separated; selection rate 0.400) to n = 139 (male, single; 0.165), with female divorced/separated/married at n = 78, selection rate 0.179, AUC 0.834. The attribute conflates sex with marital status and one documented category (female, single) never occurs in the data. By age, under-25s have the highest prevalence (0.521, n = 48) and selection rate (0.271); 35–49 has the lowest selection rate (0.075) and highest within-group AUC (0.876). These gaps mix real prevalence differences, age being a model feature, and small-sample noise — they warrant investigation in a real deployment, not a conclusion here.
 - Permutation importance is led by checking-account status (AUC decrease 0.091), loan duration (0.026), and purpose (0.022).
@@ -126,10 +137,11 @@ results/            generated reports per dataset (public and synthetic separate
 
 ```bash
 pip install -r requirements.txt
+pip install -r requirements-dev.txt   # tests
 python scripts/download_data.py            # optional; runs download on first use
 python scripts/run_evaluation.py           # all three datasets
 python scripts/run_evaluation.py --dataset german_credit
-python -m pytest tests -q
+python -m pytest tests -q   # 21 tests
 ```
 
 The credit-card benchmark is the slow one (five models tuned by 5-fold CV on 22,500 training rows); German Credit and the synthetic example each take a few minutes on a modest CPU.
